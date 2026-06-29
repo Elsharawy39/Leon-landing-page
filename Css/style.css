@@ -1,0 +1,851 @@
+/* ============================================================
+   KASPER / LEON – Improved Stylesheet
+   Improvements: CSS variables, font hierarchy, spacing system,
+   modern buttons, responsive layout, cards, nav, animations.
+   ============================================================ */
+
+/* ============================================================
+   1. CSS VARIABLES
+   ============================================================ */
+:root {
+  /* Brand colours */
+  --clr-primary:        #19c8fa;
+  --clr-primary-dark:   #0f9dc2;
+  --clr-primary-light:  rgba(25, 200, 250, 0.15);
+  --clr-overlay:        rgba(15, 116, 143, 0.72);
+  --clr-dark-overlay:   rgba(0, 0, 0, 0.60);
+  --clr-dark-overlay-heavy: rgba(0, 0, 0, 0.70);
+
+  /* Neutrals */
+  --clr-white:          #ffffff;
+  --clr-off-white:      #f8f9fa;
+  --clr-light:          #e9ecef;
+  --clr-muted:          #6c757d;
+  --clr-text:           #2d3436;
+  --clr-border:         #dee2e6;
+  --clr-dark:           #1a1a2e;
+
+  /* Typography */
+  --font-main:          'Work Sans', 'Open Sans', sans-serif;
+  --fs-xs:              0.75rem;   /* 12px */
+  --fs-sm:              0.875rem;  /* 14px */
+  --fs-base:            1rem;      /* 16px */
+  --fs-md:              1.125rem;  /* 18px */
+  --fs-lg:              1.25rem;   /* 20px */
+  --fs-xl:              1.5rem;    /* 24px */
+  --fs-2xl:             2rem;      /* 32px */
+  --fs-3xl:             2.5rem;    /* 40px */
+  --fs-4xl:             3rem;      /* 48px */
+  --lh-tight:           1.3;
+  --lh-normal:          1.6;
+  --lh-loose:           1.9;
+
+  /* Spacing scale */
+  --sp-xs:  0.5rem;    /* 8px  */
+  --sp-sm:  1rem;      /* 16px */
+  --sp-md:  1.5rem;    /* 24px */
+  --sp-lg:  2.5rem;    /* 40px */
+  --sp-xl:  4rem;      /* 64px */
+  --sp-2xl: 6rem;      /* 96px */
+  --section-padding:    6rem;
+
+  /* Radius */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.07);
+  --shadow-lg:  0 10px 40px rgba(0,0,0,0.14), 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-primary: 0 4px 20px rgba(25, 200, 250, 0.30);
+
+  /* Transitions */
+  --transition-fast:   0.2s ease;
+  --transition-base:   0.3s ease;
+  --transition-slow:   0.45s ease;
+}
+
+
+/* ============================================================
+   2. GLOBAL RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;          /* base for rem calculations */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: var(--fs-base);
+  color: var(--clr-text);
+  line-height: var(--lh-normal);
+  background-color: var(--clr-white);
+  overflow-x: hidden;       /* prevent horizontal scroll */
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+
+/* ============================================================
+   3. CONTAINER
+   ============================================================ */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--sp-sm);
+}
+
+@media (min-width: 576px)  { .container { max-width: 540px; } }
+@media (min-width: 768px)  { .container { max-width: 750px; } }
+@media (min-width: 992px)  { .container { max-width: 970px; } }
+@media (min-width: 1200px) { .container { max-width: 1170px; } }
+
+
+/* ============================================================
+   4. SECTION HEADING COMPONENT  (.special-heading)
+   The HTML uses <h2 class="special-heading"> + <p> for every section.
+   ============================================================ */
+.special-heading {
+  text-align: center;
+  font-size: clamp(var(--fs-xl), 4vw, var(--fs-3xl));
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--clr-text);
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+/* Decorative line + dot under heading */
+.special-heading::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--clr-primary), var(--clr-primary-dark));
+  border-radius: var(--radius-pill);
+  margin: 0.75rem auto 0;
+}
+
+/* Sub-text paragraph that follows the heading */
+.services > .container > p,
+.protfolio > .container > p,
+.about > .container > p,
+.contact > .container > p {
+  text-align: center;
+  color: var(--clr-muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-loose);
+  max-width: 560px;
+  margin: 0 auto var(--sp-lg);
+}
+
+
+/* ============================================================
+   5. HEADER / NAVIGATION
+   ============================================================ */
+header {
+  position: fixed;           /* sticky while scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: background var(--transition-base), box-shadow var(--transition-base);
+}
+
+/* Transparent on hero, filled on scroll (JS adds .scrolled if present,
+   but we give it a subtle default so it's always readable) */
+header {
+  background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, transparent 100%);
+}
+
+header.scrolled {
+  background: rgba(15, 20, 30, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+  position: relative;
+}
+
+/* Separator line under nav */
+header .container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: var(--sp-sm);
+  right: var(--sp-sm);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Logo */
+header .logo {
+  display: flex;
+  align-items: center;
+}
+
+header .logo img,
+header .container > img.logo {
+  height: 42px;
+  width: auto;
+  filter: brightness(1.1);
+  transition: opacity var(--transition-fast);
+}
+
+header .logo img:hover,
+header .container > img.logo:hover {
+  opacity: 0.85;
+}
+
+/* Links wrapper */
+header .links {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Hamburger icon (three spans) */
+header .links .icon {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: var(--sp-xs);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+header .links .icon:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+header .links .icon span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--clr-white);
+  border-radius: var(--radius-pill);
+  transition: transform var(--transition-base), opacity var(--transition-fast);
+}
+
+/* Nav list */
+header .links ul {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+}
+
+header .links ul li a {
+  position: relative;
+  display: block;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  padding: var(--sp-xs) var(--sp-sm);
+  text-transform: uppercase;
+  transition: color var(--transition-fast);
+}
+
+/* Animated underline on hover */
+header .links ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--clr-primary);
+  border-radius: var(--radius-pill);
+  transform: translateX(-50%);
+  transition: width var(--transition-base);
+}
+
+header .links ul li a:hover,
+header .links ul li a.active {
+  color: var(--clr-primary);
+}
+
+header .links ul li a:hover::after,
+header .links ul li a.active::after {
+  width: 100%;
+}
+
+/* Mobile nav */
+@media (max-width: 767px) {
+  header .links .icon {
+    display: flex;
+  }
+
+  header .links ul {
+    display: none;
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    width: min(280px, 90vw);
+    flex-direction: column;
+    gap: 0;
+    background: rgba(15, 20, 30, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    z-index: 999;
+  }
+
+  header .links .icon:hover + ul,
+  header .links ul:focus-within {
+    display: flex;
+  }
+
+  header .links ul li {
+    width: 100%;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  header .links ul li:last-child {
+    border-bottom: none;
+  }
+
+  header .links ul li a {
+    padding: var(--sp-sm) var(--sp-md);
+    font-size: var(--fs-base);
+    width: 100%;
+  }
+
+  header .links ul li a::after {
+    display: none;
+  }
+}
+
+
+/* ============================================================
+   6. LANDING / HERO SECTION
+   ============================================================ */
+.landing {
+  position: relative;
+  min-height: 100vh;
+  background-image: url(../Img/Landing.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;   /* subtle parallax */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.landing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(0, 0, 0, 0.68) 0%,
+    rgba(15, 116, 143, 0.45) 60%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  z-index: 0;
+}
+
+/* Intro text (HTML uses .intro-text) */
+.landing .intro-text {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  padding: var(--sp-md);
+  animation: fadeInUp 0.85s var(--transition-slow) both;
+}
+
+.landing .intro-text h1 {
+  font-size: clamp(var(--fs-2xl), 6vw, var(--fs-4xl));
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--clr-white);
+  line-height: var(--lh-tight);
+  margin-bottom: var(--sp-sm);
+  text-transform: uppercase;
+}
+
+.landing .intro-text p {
+  font-size: clamp(var(--fs-base), 2vw, var(--fs-lg));
+  color: rgba(255, 255, 255, 0.85);
+  line-height: var(--lh-loose);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Hero CTA button (if one is added) */
+.landing .intro-text .cta-btn {
+  display: inline-block;
+  margin-top: var(--sp-lg);
+  padding: 0.85rem 2.2rem;
+  background: var(--clr-primary);
+  color: var(--clr-white);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-primary);
+  transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.landing .intro-text .cta-btn:hover {
+  background: var(--clr-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(25, 200, 250, 0.40);
+}
+
+
+/* ============================================================
+   7. FEATURES STRIP  (.feature / .feat)
+   ============================================================ */
+.feature {
+  background: var(--clr-off-white);
+  padding: var(--sp-xl) 0;
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.feature .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-lg);
+}
+
+.feat {
+  text-align: center;
+  padding: var(--sp-lg) var(--sp-md);
+  background: var(--clr-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.feat:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.feat i {
+  font-size: 2.2rem;
+  color: var(--clr-primary);
+  margin-bottom: var(--sp-sm);
+  display: block;
+  transition: transform var(--transition-base);
+}
+
+.feat:hover i {
+  transform: scale(1.12);
+}
+
+.feat h3 {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--clr-text);
+  margin-bottom: var(--sp-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.feat p {
+  font-size: var(--fs-sm);
+  color: var(--clr-muted);
+  line-height: var(--lh-loose);
+}
+
+
+/* ============================================================
+   8. SERVICES SECTION
+   ============================================================ */
+.services {
+  padding: var(--section-padding) 0;
+  background: var(--clr-white);
+}
+
+.services-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--sp-lg);
+  align-items: start;
+}
+
+@media (max-width: 991px) {
+  .services-content {
+    grid-template-columns: 1fr 1fr;
+  }
+  .services-content .col:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 575px) {
+  .services-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Individual service item */
+.srv {
+  display: flex;
+  gap: var(--sp-md);
+  align-items: flex-start;
+  padding: var(--sp-md);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+  margin-bottom: var(--sp-sm);
+}
+
+.srv:hover {
+  background: var(--clr-off-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.srv i {
+  flex-shrink: 0;
+  font-size: 1.6rem;
+  color: var(--clr-primary);
+  margin-top: 3px;
+  transition: transform var(--transition-base);
+}
+
+.srv:hover i {
+  transform: scale(1.1);
+}
+
+.srv .text h3 {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--clr-text);
+  margin-bottom: var(--sp-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.srv .text p {
+  font-size: var(--fs-sm);
+  color: var(--clr-muted);
+  line-height: var(--lh-loose);
+}
+
+/* Service image column */
+.services-content .image-column {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.services-content .image-column img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+
+.services-content .image-column:hover img {
+  transform: scale(1.04);
+}
+
+
+/* ============================================================
+   9. PORTFOLIO SECTION
+   ============================================================ */
+.protfolio {
+  padding: var(--section-padding) 0;
+  background: var(--clr-off-white);
+}
+
+.protfolio-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sp-md);
+}
+
+@media (max-width: 575px) {
+  .protfolio-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Portfolio card */
+.card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--clr-white);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+
+.card:hover img {
+  transform: scale(1.06);
+}
+
+/* Card info overlay */
+.card .info {
+  padding: var(--sp-md);
+  background: var(--clr-white);
+  border-top: 3px solid var(--clr-primary);
+}
+
+.card .info h3 {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--clr-text);
+  margin-bottom: var(--sp-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.card .info p {
+  font-size: var(--fs-sm);
+  color: var(--clr-muted);
+  line-height: var(--lh-normal);
+}
+
+
+/* ============================================================
+   10. ABOUT SECTION
+   ============================================================ */
+.about {
+  padding: var(--section-padding) 0;
+  background: var(--clr-white);
+}
+
+.about-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-xl);
+}
+
+@media (max-width: 767px) {
+  .about-content {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.about-content .image {
+  flex: 0 0 auto;
+  width: 340px;
+  max-width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.about-content .image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+
+.about-content .image:hover img {
+  transform: scale(1.03);
+}
+
+.about-content .text {
+  flex: 1;
+  padding-top: var(--sp-sm);
+}
+
+.about-content .text p {
+  font-size: var(--fs-base);
+  color: var(--clr-muted);
+  line-height: var(--lh-loose);
+  margin-bottom: var(--sp-md);
+}
+
+.about-content .text hr {
+  border: none;
+  border-top: 2px solid var(--clr-light);
+  margin: var(--sp-md) 0;
+}
+
+
+/* ============================================================
+   11. CONTACT SECTION
+   ============================================================ */
+.contact {
+  padding: var(--section-padding) 0;
+  background: var(--clr-off-white);
+}
+
+.contact .info {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.contact .info .lable {
+  font-size: var(--fs-base);
+  color: var(--clr-muted);
+  margin-bottom: var(--sp-xs);
+  line-height: var(--lh-loose);
+}
+
+.contact .info .link {
+  display: inline-block;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--clr-primary);
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.contact .info .link:hover {
+  color: var(--clr-primary-dark);
+  border-color: var(--clr-primary-dark);
+}
+
+/* Social icons */
+.contact .info .social {
+  margin-top: var(--sp-lg);
+  font-size: var(--fs-sm);
+  color: var(--clr-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-sm);
+  flex-wrap: wrap;
+}
+
+.contact .info .social i {
+  font-size: var(--fs-lg);
+  color: var(--clr-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.contact .info .social i:hover {
+  color: var(--clr-primary);
+  transform: translateY(-3px) scale(1.15);
+}
+
+
+/* ============================================================
+   12. FOOTER
+   ============================================================ */
+footer {
+  background: var(--clr-dark);
+  color: rgba(255, 255, 255, 0.70);
+  text-align: center;
+  padding: var(--sp-lg) var(--sp-sm);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.5px;
+  border-top: 3px solid var(--clr-primary);
+}
+
+footer span {
+  color: var(--clr-primary);
+  font-weight: 700;
+}
+
+
+/* ============================================================
+   13. KEYFRAME ANIMATIONS
+   Kept subtle: fade + small translate only (0.3–0.45 s).
+   ============================================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Stagger helper classes */
+.anim-delay-1 { animation-delay: 0.10s; }
+.anim-delay-2 { animation-delay: 0.20s; }
+.anim-delay-3 { animation-delay: 0.30s; }
+
+
+/* ============================================================
+   14. UTILITIES
+   ============================================================ */
+
+/* Focus ring — accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--clr-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Smooth section reveal (no JS required — just nice defaults) */
+section, .feature, .services, .protfolio, .about, .contact {
+  transition: opacity 0.4s ease;
+}
+
+/* Remove horizontal overflow */
+html, body {
+  overflow-x: hidden;
+}
